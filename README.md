@@ -1,14 +1,13 @@
 # Gözet voices
 
 The two Turkish voices that Gözet (Android and iPhone, by Aegean Works) downloads once and runs on the phone, with no server.
-The files are the assets of the release [v1](https://github.com/egekarse/gozet-sesler/releases/tag/v1):
-`https://github.com/egekarse/gozet-sesler/releases/download/v1/<file>`. The apps check every file against `SHA256SUMS` before using it.
-A release's files never change; a new model goes in a new release with a new tag.
+The apps download them from the tag `v1`, which never changes:
+`https://raw.githubusercontent.com/egekarse/gozet-sesler/v1/<folder>/<file>`, and check every file against `SHA256SUMS` before using it.
+A new model goes in under a new tag.
 
-| Voice in the app | Model | Files | Licence |
+| Voice in the app | Folder | Model | Licence |
 |---|---|---|---|
-| Ekin | EMA Lightning by Canberk Aslan, converted to ONNX, weights unchanged | `text.onnx`, `sound.onnx`, `decoder.onnx`, `ema.json` (about 35 MB) | Apache License 2.0, see `ekin/` |
-| Duru | yazgı-tts-1 by Erkam Kavak, converted to ONNX and quantised to int8 | `prefill-int8.onnx`, `step-int8.onnx`, `head-int8.onnx`, `decoder-int8.onnx`, `yazgi.json`, `voices-female-04.bin` (about 150 MB) | Apache License 2.0, see `duru/` (licence, notice, changes, training-data attribution) |
+| Ekin | `ekin/` (about 35 MB) | EMA Lightning by Canberk Aslan, converted to ONNX, weights unchanged | Apache License 2.0: `ekin/LICENSE`, `ekin/NOTICE` |
+| Duru | `duru/` (about 150 MB) | yazgı-tts-1 by Erkam Kavak, converted to ONNX and quantised to int8; speaker `voices/female-04.bin` | Apache License 2.0: `duru/LICENSE`, `duru/NOTICE`, `duru/MODIFIED`, training data in `duru/ATTRIBUTION.md` |
 
-`voices-female-04.bin` is the speaker file `voices/female-04.bin` of the conversion; release file names can't hold folders.
-Sources: https://huggingface.co/canberkkkkkk/ema-lightning and yazgı-tts-1 by Erkam Kavak.
+Source of EMA Lightning: https://huggingface.co/canberkkkkkk/ema-lightning
